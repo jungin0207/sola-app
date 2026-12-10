@@ -1,0 +1,30 @@
+{
+ "name": "SOLA · 오직 말씀",
+ "short_name": "SOLA",
+ "description": "성경 통독표와 묵상 기록",
+ "lang": "ko",
+ "start_url": "/sola-app/",
+ "scope": "/sola-app/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
+ "icons": [
+  {
+   "src": "/sola-app/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/sola-app/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/sola-app/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
