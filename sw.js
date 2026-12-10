@@ -11,7 +11,7 @@ self.addEventListener('fetch', (e) => {
   const font = /^(cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net)$/.test(u.hostname);
   if (u.origin !== location.origin && !font) return; // Firebase 등은 그대로
   if (r.mode === 'navigate') {
-    e.respondWith(fetch(r).then((res) => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then((k) => k.put(BASE, c)); } return res; }).catch(() => caches.match(BASE)));
+    e.respondWith(fetch(r, { cache: 'no-cache' }).then((res) => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then((k) => k.put(BASE, c)); } return res; }).catch(() => caches.match(BASE)));
     return;
   }
   e.respondWith(caches.match(r).then((hit) => hit || fetch(r).then((res) => { if (res.ok || res.type === 'opaque') { const c = res.clone(); caches.open(CACHE).then((k) => k.put(r, c)); } return res; })));
