@@ -1,7 +1,7 @@
 // SOLA 오프라인: 앱 화면은 저장해 두고, 기록 데이터(Firebase)는 건드리지 않아요.
-const CACHE = 'sola-366bfb58fc';
+const CACHE = 'sola-c4ff8312d2';
 const BASE = '/sola-app/';
-const SHELL = [BASE, BASE + 'manifest.webmanifest', BASE + 'icon-192.png', BASE + 'apple-touch-icon.png', "/sola-app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js", "/sola-app/_expo/static/js/web/__common-1664e54eb4bb4e8b2da82055247792a1.js", "/sola-app/_expo/static/js/web/entry-37adc443e472eebc775900dddc4ff18d.js"];
+const SHELL = [BASE, BASE + 'manifest.webmanifest', BASE + 'icon-192.png', BASE + 'apple-touch-icon.png', "/sola-app/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js", "/sola-app/_expo/static/js/web/__common-3f20197b7fec279452e2879773ea9973.js", "/sola-app/_expo/static/js/web/entry-80acfb595e629ef1bab4c469eb4dfae8.js"];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('sola-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', (e) => {
